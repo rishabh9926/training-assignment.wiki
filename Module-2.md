@@ -242,5 +242,58 @@ variable = (condition) ? expression1 : expression2
 !(condition)
 ```
 ## Arithmetic:
-* The Java programming language supports various arithmetic operators for all floating-point and integer numbers. These operators are + (addition), - (subtraction), * (multiplication), / (division), and % (modulo).
+The Java programming language supports various arithmetic operators for all floating-point and integer numbers. These operators are + (addition), - (subtraction), * (multiplication), / (division), and % (modulo).
+
+# Control Flow Statements:
+## For Loop:
+Java for loop provides a concise way of writing the loop structure. The for statement consumes the initialization, condition and increment/decrement in one line thereby providing a shorter, easy to debug structure of looping.
+```
+for (initialization expr; test expr; update exp)
+{
+     // body of the loop
+     // statements we want to execute
+}
+```
+## Enhanced For Loop:
+*  It provides an alternative approach to traverse the array or collection in Java. It is mainly used to traverse the array or collection elements. The advantage of the for-each loop is that it eliminates the possibility of bugs and makes the code more readable. It is known as the for-each loop because it traverses each element one by one.
+* The drawback of the enhanced for loop is that it cannot traverse the elements in reverse order. Here, you do not have the option to skip any element because it does not work on an index basis. Moreover, you cannot traverse the odd or even elements only.
+```
+for(data_type variable : array | collection){  
+//body of for-each loop  
+}  
+```
+## While Loop:
+The Java while loop is used to iterate a part of the program repeatedly until the specified Boolean condition is true. As soon as the Boolean condition becomes false, the loop automatically stops.
+```
+while (condition){    
+//code to be executed   
+Increment / decrement statement  
+} 
+```
+## Switch:
+* The Java switch statement executes one statement from multiple conditions. It is like if-else-if ladder statement. The switch statement works with byte, short, int, long, enum types, String and some wrapper types like Byte, Short, Int, and Long. 
+* In other words, the switch statement tests the equality of a variable against multiple values.
+```
+switch(expression){    
+case value1:    
+ //code to be executed;    
+ break;  //optional  
+case value2:    
+ //code to be executed;    
+ break;  //optional  
+......    
+    
+default:     
+  code to be executed if all cases are not matched;  
+}    
+```
+## Do Loop:
+* The Java do-while loop is used to iterate a part of the program repeatedly, until the specified condition is true. If the number of iteration is not fixed and you must have to execute the loop at least once.
+* Java do-while loop is called an exit control loop. Therefore, unlike while loop and for loop, the do-while check the condition at the end of loop body. The Java do-while loop is executed at least once because condition is checked after loop body.
+```
+do{    
+//code to be executed / loop body  
+//update statement   
+}while (condition);    
+```
 
