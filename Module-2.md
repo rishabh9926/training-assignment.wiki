@@ -254,6 +254,8 @@ for (initialization expr; test expr; update exp)
      // statements we want to execute
 }
 ```
+![image](https://user-images.githubusercontent.com/125535263/222890308-7ab2e10b-769f-4042-8759-0fcbde118458.png)
+
 ## Enhanced For Loop:
 *  It provides an alternative approach to traverse the array or collection in Java. It is mainly used to traverse the array or collection elements. The advantage of the for-each loop is that it eliminates the possibility of bugs and makes the code more readable. It is known as the for-each loop because it traverses each element one by one.
 * The drawback of the enhanced for loop is that it cannot traverse the elements in reverse order. Here, you do not have the option to skip any element because it does not work on an index basis. Moreover, you cannot traverse the odd or even elements only.
@@ -270,6 +272,9 @@ while (condition){
 Increment / decrement statement  
 } 
 ```
+### Flow Chart:
+![image](https://user-images.githubusercontent.com/125535263/222891093-af5cc40d-6fe1-4f83-bda9-733d68c511ba.png)
+
 ## Switch:
 * The Java switch statement executes one statement from multiple conditions. It is like if-else-if ladder statement. The switch statement works with byte, short, int, long, enum types, String and some wrapper types like Byte, Short, Int, and Long. 
 * In other words, the switch statement tests the equality of a variable against multiple values.
@@ -295,5 +300,31 @@ do{
 //code to be executed / loop body  
 //update statement   
 }while (condition);    
+```
+### Flow chart:
+![image](https://user-images.githubusercontent.com/125535263/222891133-6980865d-b12a-4c8b-99b5-cb7d3be8d9d8.png)
+
+## Break Statement:
+The Java break statement is used to break loop or switch statement. It breaks the current flow of the program at specified condition. In case of inner loop, it breaks only inner loop.
+```
+jump-statement;    
+break;   
+```
+![image](https://user-images.githubusercontent.com/125535263/222890017-1874359e-1255-44e8-9c1d-06f0b9dbda87.png)
+
+## Continue Statement:
+The Java continue statement is used to continue the loop. It continues the current flow of the program and skips the remaining code at the specified condition. In case of an inner loop, it continues the inner loop only.
+```
+jump-statement;    
+continue;   
+```
+## Labelled/Unlabelled Statements:
+A label is a valid variable name that denotes the name of the loop to where the control of execution should jump. To label a loop, place the label before the loop with a colon at the end. Therefore, a loop with the label is called a labeled loop. In layman terms, we can say that label is nothing but to provide a name to a loop. It is a good habit to label a loop when using a nested loop. We can also use labels with continue and break statements.
+```
+labelname:    
+for(initialization; condition; incr/decr)  
+{    
+//functionality of the loop    
+}    
 ```
 
