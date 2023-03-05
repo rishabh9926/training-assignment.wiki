@@ -272,7 +272,8 @@ while (condition){
 Increment / decrement statement  
 } 
 ```
-### Flow Chart:
+Flow Chart for while loop:
+
 ![image](https://user-images.githubusercontent.com/125535263/222891093-af5cc40d-6fe1-4f83-bda9-733d68c511ba.png)
 
 ## Switch:
@@ -301,7 +302,8 @@ do{
 //update statement   
 }while (condition);    
 ```
-### Flow chart:
+Flow chart for do-while loop:
+
 ![image](https://user-images.githubusercontent.com/125535263/222891133-6980865d-b12a-4c8b-99b5-cb7d3be8d9d8.png)
 
 ## Break Statement:
@@ -333,7 +335,9 @@ Java catch block is used to handle the Exception by declaring the type of except
 ```
 try{    
 //code that may throw an exception    
-}catch(Exception_class_Name ref){}    
+}catch(Exception_class_Name ref){
+//Block of code to handle errors
+}    
 ```
 ![image](https://user-images.githubusercontent.com/125535263/222954913-0088a778-d6e7-401d-aedc-cdb71995c26e.png)
 ## Using Try-with-Resource:
@@ -346,5 +350,60 @@ static String readFirstLineFromFile(String path) throws IOException {
 	    }
 	}
 ```
+## Finally:
+* Java finally block is a block used to execute important code such as closing the connection, etc.
+* Java finally block is always executed whether an exception is handled or not. Therefore, it contains all the necessary statements that need to be printed regardless of the exception occurs or not.
+* The finally block follows the try-catch block.
+
+ Flow chart:
+
+![image](https://user-images.githubusercontent.com/125535263/222980777-b5f39691-d18f-42e8-8380-2c11a95cc33a.png)
+```
+public class Main {
+  public static void main(String[] args) {
+    try {
+      int[] numbers = {1, 2, 3};
+      System.out.println(myNumbers[10]);
+    } catch (Exception e) {
+      System.out.println("Something went wrong.");
+    } finally {
+      System.out.println("The 'try catch' is finished.");
+    }
+  }
+}
+```
+![image](https://user-images.githubusercontent.com/125535263/222980884-3be7b009-4daf-4898-939f-9f84dbdfa712.png)
+## Exception Hierarchy:
+* The java.lang.Throwable class is the root class of Java Exception hierarchy inherited by two subclasses: Exception and Error. 
+* One branch is headed by Exception. This class is used for exceptional conditions that user programs should catch. NullPointerException is an example 
+  of such an exception.
+* Another branch, Error is used by the Java run-time system([JVM](https://www.geeksforgeeks.org/jvm-works-jvm-architecture/)) to indicate errors having 
+  to do with the run-time environment itself(JRE). StackOverflowError is an example of such an error.
+* The hierarchy of Java Exception classes is given below:
+
+![image](https://user-images.githubusercontent.com/125535263/222981586-92496bd7-2102-45b6-b510-994f3e93ae68.png)
+## Creating a custom Exception:
+In Java, we can create our own exceptions that are derived classes of the Exception class. Creating our own Exception is known as custom exception or user-defined exception. Basically, Java custom exceptions are used to customize the exception according to user need.
+
+In order to create custom exception, we need to extend Exception class that belongs to java.lang package.
+
+Following are few of the reasons to use custom exceptions:
+* To catch and provide specific treatment to a subset of existing Java exceptions.
+* Business logic exceptions: These are the exceptions related to business logic and workflow. It is useful for the application users or the developers 
+  to understand the exact problem.
+
+we create a custom exception named WrongFileNameException:
+
+```
+public class WrongFileNameException extends Exception {  
+    public WrongFileNameException(String errorMessage) {  
+    super(errorMessage);  
+    }  
+}  
+```
+
+
+
+
 
 
