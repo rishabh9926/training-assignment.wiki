@@ -1,4 +1,4 @@
-# # Java Fundamentals:
+# Java Fundamentals:
 ## Declarations and Access Controls:
 In Java, declarations are used to define variables, methods, and classes, while access controls are used to specify the level of visibility and accessibility of these entities.
 
