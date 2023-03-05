@@ -1,4 +1,4 @@
-# Java Fundamentals:
+# # Java Fundamentals:
 ## Declarations and Access Controls:
 In Java, declarations are used to define variables, methods, and classes, while access controls are used to specify the level of visibility and accessibility of these entities.
 
@@ -327,4 +327,24 @@ for(initialization; condition; incr/decr)
 //functionality of the loop    
 }    
 ```
+# Exceptions:
+## Using Try-Catch:
+Java catch block is used to handle the Exception by declaring the type of exception within the parameter. The declared exception must be the parent class exception ( i.e., Exception) or the generated exception type. However, the good approach is to declare the generated type of exception.
+```
+try{    
+//code that may throw an exception    
+}catch(Exception_class_Name ref){}    
+```
+![image](https://user-images.githubusercontent.com/125535263/222954913-0088a778-d6e7-401d-aedc-cdb71995c26e.png)
+## Using Try-with-Resource:
+In Java, the try-with-resources statement is a try statement that declares one or more resources. The resource is as an object that must be closed after finishing the program. The try-with-resources statement ensures that each resource is closed at the end of the statement execution.
+```
+static String readFirstLineFromFile(String path) throws IOException {
+	    try (FileReader fr = new FileReader(path);
+	         BufferedReader br = new BufferedReader(fr)) {
+	        return br.readLine();
+	    }
+	}
+```
+
 
