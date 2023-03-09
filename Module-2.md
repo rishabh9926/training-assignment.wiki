@@ -401,6 +401,42 @@ public class WrongFileNameException extends Exception {
     }  
 }  
 ```
+# Strings:
+## String, StringBuilder and StringBuffer:
+In Java, string is basically an object that represents sequence of char values. An array of characters works same as Java string.
+
+The Java String is immutable which means it cannot be changed. Whenever we change any string, a new instance is created. For mutable strings, you can use StringBuffer and StringBuilder classes.
+### StringBuilder:
+Java StringBuilder class is used to create mutable (modifiable) String. The Java StringBuilder class is same as StringBuffer class except that it is non-synchronized. It is available since JDK 1.5.
+```
+StringBuilder str1 = new StringBuilder(str);
+```
+### StringBuffer:
+Java StringBuffer class is used to create mutable (modifiable) String objects. The StringBuffer class in Java is the same as String class except it is mutable i.e. it can be changed.
+```
+StringBuffer var = new StringBuffer(str);
+```
+## String manipulation and various methods on String class:
+* charAt(index): It returns the char value for the particular index.
+* length(): It returns string length.
+* substring(int beginIndex, int endIndex): It returns a substring for the given begin index and end index.
+* contains(str): It returns true or false after matching the sequence of char value.
+* indexOf(string subString): It returns the specified substring index.
+## String and Memory:
+* Strings are used to store a sequence of characters in Java, they are treated as objects. The String class of the java.lang package represents a String.
+* Strings are stored on the heap area in a separate memory location known as String Constant pool. 
+* String constant pool: It is a separate block of memory where all the String variables are held.
+
+When you store a String as
+```
+String str1 = "Hello";
+```
+directly, then JVM creates a String object with the given value in a String constant pool.
+![image](https://user-images.githubusercontent.com/125535263/223998491-3fe1b3e7-d6e7-4a07-8ca7-9b7bd4806d34.png)
+
+
+
+
 
 
 
