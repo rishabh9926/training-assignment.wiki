@@ -434,6 +434,61 @@ String str1 = "Hello";
 directly, then JVM creates a String object with the given value in a String constant pool.
 ![image](https://user-images.githubusercontent.com/125535263/223998491-3fe1b3e7-d6e7-4a07-8ca7-9b7bd4806d34.png)
 
+# Dates:
+## Working with Dates:
+The class Date represents a specific instant in time, with millisecond precision. The Date class of java.util package implements Serializable, Cloneable and Comparable interface. It provides constructors and methods to deal with date and time with java.
+```
+// Java program to demonstrate constuctors of Date
+import java.util.*;
+  
+public class Main
+{
+    public static void main(String[] args)
+    {
+        Date d1 = new Date();
+        System.out.println("Current date is " + d1);
+        Date d2 = new Date(2323223232L);
+        System.out.println("Date represented is "+ d2 );
+    }
+}
+```
+```
+OUTPUT:
+Current date is Tue Jul 12 18:35:37 IST 2016
+Date represented is Wed Jan 28 02:50:23 IST 1970
+```
+## Working with TimeZone:
+* Java TimeZone class represents a time zone offset, and also figures out daylight savings. It inherits the Object class.
+* you get a TimeZone using getDefault which creates a TimeZone based on the time zone where the program is running. For example, for a program running in Japan, getDefault creates a TimeZone object based on Japanese Standard Time.
+```
+public abstract class TimeZone
+extends Object  
+implements Serializable, Cloneable
+```
+
+You can also get a TimeZone using getTimeZone along with a time zone ID. For instance, the time zone ID for the U.S. Pacific Time zone is "America/Los_Angeles". So, you can get a U.S. Pacific Time TimeZone object with:
+```
+ TimeZone tz = TimeZone.getTimeZone("America/Los_Angeles");
+```
+## Date Parsing, Conversion:
+* We can convert String to Date in java using parse() method of DateFormat and SimpleDateFormat classes.
+* The format() method of this class accepts a java.util.Date object and returns a date/time string in the format represented by the current object.
+```
+import java.text.SimpleDateFormat;  
+import java.util.Date;  
+public class StringToDateExample1 {  
+public static void main(String[] args)throws Exception {  
+    String sDate1="31/12/1998";  
+    Date date1=new SimpleDateFormat("dd/MM/yyyy").parse(sDate1);  
+    System.out.println(sDate1+"\t"+date1);  
+}  
+}  
+```
+![image](https://user-images.githubusercontent.com/125535263/225413919-8e6e6e91-ba6e-479c-a55f-d55deb0d406f.png)
+
+
+
+
 
 
 
