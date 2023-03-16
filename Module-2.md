@@ -529,6 +529,73 @@ JVM creates various run time data areas in a heap. These areas are used during t
 When a program executes in Java, it uses memory in different ways. The heap is a part of memory where objects live. It?s the only part of memory that involved in the garbage collection process. It is also known as garbage collectible heap. All the garbage collection makes sure that the heap has as much free space as possible. The function of the garbage collector is to find and delete the objects that cannot be reached.
 # Collections and Generics:
 ## HashCode and Equals methods:
+The equals() and hashcode() are the two important methods provided by the Object class for comparing objects. Since the Object class is the parent class for all Java objects, hence all objects inherit the default implementation of these two methods.
+### equals():
+* The java equals() is a method of lang.Object class, and it is used to compare two objects.
+* To compare two objects that whether they are the same, it compares the values of both the object's attributes.
+* By default, two objects will be the same only if stored in the same memory location.
+```
+public boolean equals(Object obj)  
+```
+### hashcode():
+* A hashcode is an integer value associated with every object in Java, facilitating the hashing in hash tables.
+* To get this hashcode value for an object, we can use the hashcode() method in Java. It is the means hashcode() method that returns the integer hashcode value of the given object.
+* Since this method is defined in the Object class, hence it is inherited by user-defined classes also.
+* The hashcode() method returns the same hash value when called on two objects, which are equal according to the equals() method. And if the objects are unequal, it usually returns different hash values.
+```
+public int hashCode()  
+```
+## Collections classes:
+Java collection class is used exclusively with static methods that operate on or return collections. It inherits Object class.
+
+The important points about Java Collections class are:
+
+* Java Collection class supports the polymorphic algorithms that operate on collections.
+* Java Collection class throws a NullPointerException if the collections or class objects provided to them are null.
+```
+public class Collections extends Object  
+```
+Commonly used collection classes:
+1. ArrayList Class
+2. LinkedList Class
+3. HashMap Class
+4. TreeMap Class
+5. TreeSet Class
+## Comparator and Comparable interfaces:
+### Comparator interface:
+A comparator interface is used to order the objects of user-defined classes. A comparator object is capable of comparing two objects of the same class. Following function compare obj1 with obj2.
+```
+public int compare(Object obj1, Object obj2):
+```
+### Comparable interfaces:
+The Comparable interface is used to compare an object of the same class with an instance of that class, it provides ordering of data for objects of the user-defined class. The class has to implement the java.lang.Comparable interface to compare its instance, it provides the compareTo method that takes a parameter of the object of that class. In this article, we will see how we can sort an array of pairs of different data types on the different parameters of comparison.
+```
+class Student implements Comparable<Student>{ //code }
+```
+## Collections Sorting:
+Collections class provides static methods for sorting the elements of a collection. If collection elements are of a Set type, we can use TreeSet. However, we cannot sort the elements of List. Collections class provides methods for sorting the elements of List type elements.
+
+Method of Collections class for sorting List elements:
+
+public void sort(List list): is used to sort the elements of List. List elements must be of the Comparable type.
+
+We can sort the elements of:
+
+* String objects
+* Wrapper class objects
+* User-defined class objects
+## Generics:
+The Java Generics programming is introduced in J2SE 5 to deal with type-safe objects. It makes the code stable by detecting the bugs at compile time.
+
+Advantage of Java Generics:
+1) Type-safety: We can hold only a single type of objects in generics. It doesn?t allow to store other objects.
+2) Type casting is not required: There is no need to typecast the object.
+3) Compile-Time Checking: It is checked at compile time so problem will not occur at runtime. The good programming strategy says it is far better to handle the problem at compile time than runtime.
+```
+ClassOrInterface<Type>    
+```
+
+
 
 
 
