@@ -485,6 +485,51 @@ public static void main(String[] args)throws Exception {
 }  
 ```
 ![image](https://user-images.githubusercontent.com/125535263/225413919-8e6e6e91-ba6e-479c-a55f-d55deb0d406f.png)
+# Wrapper Classes:
+## Using Wrapper Classes:
+The wrapper class in Java provides the mechanism to convert primitive into object and object into primitive.
+
+Use of Wrapper classes in Java:
+Java is an object-oriented programming language, so we need to deal with objects many times like in Collections, Serialization, Synchronization, etc. Let us see the different scenarios, where we need to use the wrapper classes.
+
+* Change the value in Method: Java supports only call by value. So, if we pass a primitive value, it will not change the original value. But, if we convert the primitive value in an object, it will change the original value.
+* Serialization: We need to convert the objects into streams to perform the serialization. If we have a primitive value, we can convert it in objects through the wrapper classes.
+* Synchronization: Java synchronization works with objects in Multithreading.
+java.util package: The java.util package provides the utility classes to deal with objects.
+* Collection Framework: Java collection framework works with objects only. All classes of the collection framework (ArrayList, LinkedList, Vector, HashSet, LinkedHashSet, TreeSet, PriorityQueue, ArrayDeque, etc.) deal with objects only.
+## Creating Wrapper Objects:
+
+## Autoboxing:
+The automatic conversion of primitive data type into its corresponding wrapper class is known as autoboxing, for example, byte to Byte, char to Character, int to Integer, long to Long, float to Float, boolean to Boolean, double to Double, and short to Short.
+## Wrapper Objects Conversion:
+```
+//Java program to convert primitive into objects  
+//Autoboxing example of int to Integer  
+public class WrapperExample1{  
+public static void main(String args[]){  
+//Converting int into Integer  
+int a=20;  
+Integer i=Integer.valueOf(a);//converting int into Integer explicitly  
+Integer j=a;//autoboxing, now compiler will write Integer.valueOf(a) internally  
+  
+System.out.println(a+" "+i+" "+j);  
+}}  
+```
+# Garbage Collection:
+## Java Memory Management Overview:
+In Java, memory management is the process of allocation and de-allocation of objects, called Memory management. Java does memory management automatically. Java uses an automatic memory management system called a garbage collector. Thus, we are not required to implement memory management logic in our application. Java memory management divides into two major parts:
+
+* JVM Memory Structure
+* Working of the Garbage Collector
+### JVM Memory Structure:
+JVM creates various run time data areas in a heap. These areas are used during the program execution. The memory areas are destroyed when JVM exits, whereas the data areas are destroyed when the thread exits.
+
+![image](https://user-images.githubusercontent.com/125535263/225645055-8dc8e1af-4f8d-4897-a720-d9aa5f4b702f.png)
+### Working of Garbage Collector:
+When a program executes in Java, it uses memory in different ways. The heap is a part of memory where objects live. It?s the only part of memory that involved in the garbage collection process. It is also known as garbage collectible heap. All the garbage collection makes sure that the heap has as much free space as possible. The function of the garbage collector is to find and delete the objects that cannot be reached.
+# Collections and Generics:
+## HashCode and Equals methods:
+
 
 
 
