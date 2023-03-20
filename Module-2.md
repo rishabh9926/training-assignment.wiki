@@ -594,6 +594,195 @@ Advantage of Java Generics:
 ```
 ClassOrInterface<Type>    
 ```
+# File IO:
+## Understanding of various File related classes:
+Java File class represents the files and directory pathnames in an abstract manner. This class is used for creation of files and directories, file searching, file deletion, etc.
+
+Constructors of File Class:
+* File(File parent, String child): Creates a new File instance from a parent abstract pathname and a child pathname string.
+* File(String pathname): Creates a new File instance by converting the given pathname string into an abstract pathname.
+* File(String parent, String child): Creates a new File instance from a parent pathname string and a child pathname string.
+* File(URI uri): Creates a new File instance by converting the given file: URI into an abstract pathname.
+## Read/Write Files:
+There are multiple ways of writing and reading a text file. this is required while dealing with many applications. There are several ways to read a plain text file in Java e.g. you can use FileReader, BufferedReader, or Scanner to read a text file. Every utility provides something special e.g. BufferedReader provides buffering of data for fast reading, and Scanner provides parsing ability.
+
+Methods:
+
+* Using BufferedReader class
+* Using Scanner class
+* Using File Reader class
+* Reading the whole file in a List
+* Read a text file as String
+### Read Files:
+ we use the Scanner class to read the contents of the text file we created in the previous chapter:
+```
+import java.io.File;  // Import the File class
+import java.io.FileNotFoundException;  // Import this class to handle errors
+import java.util.Scanner; // Import the Scanner class to read text files
+
+public class ReadFile {
+  public static void main(String[] args) {
+    try {
+      File myObj = new File("filename.txt");
+      Scanner myReader = new Scanner(myObj);
+      while (myReader.hasNextLine()) {
+        String data = myReader.nextLine();
+        System.out.println(data);
+      }
+      myReader.close();
+    } catch (FileNotFoundException e) {
+      System.out.println("An error occurred.");
+      e.printStackTrace();
+    }
+  }
+}
+```
+### Write Files:
+To create a file in Java, you can use the createNewFile() method. This method returns a boolean value: true if the file was successfully created, and false if the file already exists. Note that the method is enclosed in a try...catch block. This is necessary because it throws an IOException if an error occurs
+```
+import java.io.File;  // Import the File class
+import java.io.IOException;  // Import the IOException class to handle errors
+
+public class CreateFile {
+  public static void main(String[] args) {
+    try {
+      File myObj = new File("filename.txt");
+      if (myObj.createNewFile()) {
+        System.out.println("File created: " + myObj.getName());
+      } else {
+        System.out.println("File already exists.");
+      }
+    } catch (IOException e) {
+      System.out.println("An error occurred.");
+      e.printStackTrace();
+    }
+  }
+}
+```
+## Various IO Stream Classes and their usages:
+Java I/O (Input and Output) is used to process the input and produce the output.
+
+Java uses the concept of a stream to make I/O operation fast. The java.io package contains all the classes required for input and output operations.
+
+We can perform file handling in Java by Java I/O API.
+
+In Java, 3 streams are created for us automatically. All these streams are attached with the console.
+1) System.out: standard output stream
+2) System.in: standard input stream
+3) System.err: standard error stream
+![image](https://user-images.githubusercontent.com/125535263/226431057-593107d2-3a21-456d-8214-c1ef04ff7d5e.png)
+## Class Hierarchy of various File IO classes:
+OutputStream Hierarchy:
+
+![image](https://user-images.githubusercontent.com/125535263/226432041-295c7907-2f1c-4a70-8098-91b074d0ec26.png)
+
+InputStream Hierarchy:
+
+![image](https://user-images.githubusercontent.com/125535263/226432188-07ffba7d-df9e-4fd1-8c76-6dbc9299713c.png)
+# Java Stream API:
+## Lambda Expressions:
+Lambda expression is a new and important feature of Java which was included in Java SE 8. It provides a clear and concise way to represent one method interface using an expression. It is very useful in collection library. It helps to iterate, filter and extract data from collection.
+
+Why use Lambda Expression
+* To provide the implementation of Functional interface.
+* Less coding.
+
+Java Lambda Expression Syntax:
+```
+(argument-list) -> {body}  
+```
+Java lambda expression is consisted of three components:
+
+1) Argument-list: It can be empty or non-empty as well.
+2) Arrow-token: It is used to link arguments-list and body of expression.
+3) Body: It contains expressions and statements for lambda expression.
+## Functional Interfaces:
+An Interface that contains exactly one abstract method is known as functional interface. It can have any number of default, static methods but can contain only one abstract method. It can also declare methods of object class.
+
+Functional Interface is also known as Single Abstract Method Interfaces or SAM Interfaces. It is a new feature in Java, which helps to achieve functional programming approach.
+```
+@FunctionalInterface  
+interface sayable{  
+    void say(String msg);  
+}  
+public class FunctionalInterfaceExample implements sayable{  
+    public void say(String msg){  
+        System.out.println(msg);  
+    }  
+    public static void main(String[] args) {  
+        FunctionalInterfaceExample fie = new FunctionalInterfaceExample();  
+        fie.say("Hello there");  
+    }  
+}  
+```
+## SupplierConsumer and BiConsumer:
+A Consumer interface is a predefined functional interface that can be used when creating lambda expressions or method references. This interface represents an operation that accepts a single input parameter and doesn't return anything. It contains only one method named accept(). 
+
+The BiConsumer interface is similar to a Consumer interface and accepts two input parameters and doesn’t return anything.
+```
+@FunctionalInterface
+public interface Consumer<T>
+
+@FunctionalInterface
+public interface BiConsumer<T, U>
+```
+## Predicate and BiPredicate:
+A Predicate<T> interface defined in java.util.function package. It represents a boolean-valued function with one argument. It is kind of a functional interface whose functional method is the test().
+
+BiPredicate<T, U> interface is similar to the Predicate<T> interface with two arguments. It can be used as an assignment target for a lambda expression.
+```
+@FunctionalInterface
+public interface Predicate<T>
+public interface BiPredicate<T, V>
+```
+## Function and BiFunction:
+The Function interface is a pre-defined functional interface that can be used as an assignment target for a lambda expression or method reference. It takes a single parameter and returns result by calling the apply() method.
+
+While the BiFunction interface is also a pre-defined functional interface that takes two parameters and returns a result. It is similar to the Function interface except it takes two parameters
+```
+@FunctionalInterface
+public interface Function<T, R>
+
+@FunctionalInterface
+public interface BiFunction<T, U, R>
+```
+## UnaryOperator and BinaryOperator:
+* The UnaryOperator Interface<T> is a part of the java.util.function package which has been introduced since Java 8, to implement functional programming in Java. It represents a function which takes in one argument and operates on it. However what distinguishes it from a normal Function is that both its argument and return type are the same.
+
+  Hence this functional interface which takes in one generic namely:-
+
+  T: denotes the type of the input argument to the operation
+```
+@FunctionalInterface
+public interface UnaryOperator<T> extends Function<T, U> 
+{
+    ……...
+}
+```
+* The BinaryOperator Interface<T> is a part of the java.util.function package which has been introduced since Java 8, to implement functional programming in Java.It represents a binary operator which takes two operands and operates on them to produce a result. However, what distinguishes it from a normal BiFunciton is that both of its arguments and its return type are same.
+
+  This functional interface which takes in one generic namely:- 
+
+  T: denotes the type of the input arguments and the return value of the operation
+```
+@FunctionalInterface
+public interface BinaryOperator<T> extends BiFunction<T, U, R> 
+{
+    ……...
+}
+```
+## Using Java Streams with Collections:
+Java provides a new additional package in Java 8 called java.util.stream. This package consists of classes, interfaces, and enum to allow functional-style operations on the elements. You can use stream by importing java.util.stream package.
+
+Stream provides the following features:
+
+* Stream does not store elements. It simply conveys elements from a source such as a data structure, an array, or an I/O channel, through a pipeline of computational operations.
+* The stream is functional in nature. Operations performed on a stream do not modify its source. For example, filtering a Stream obtained from a collection produces a new Stream without the filtered elements, rather than removing elements from the source collection.
+* Stream is lazy and evaluates code only when required.
+* The elements of a stream are only visited once during the life of a stream. Like an Iterator, a new stream must be generated to revisit the same elements of the source.
+
+
+
 
 
 
