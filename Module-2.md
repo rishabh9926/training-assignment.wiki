@@ -883,6 +883,61 @@ A thread is a path of execution in a program that goes through the following sta
 5. Dead
 
 ![image](https://user-images.githubusercontent.com/125535263/226640716-e2f3c4f8-b726-4083-98ee-f1cee264841e.png)
+## Sleep, notify, notifyAll, yield, join methods:
+### Sleep:
+The Java Thread class provides the two variant of the sleep() method. First one accepts only an arguments, whereas the other variant accepts two arguments. The method sleep() is being used to halt the working of a thread for a given amount of time. The time up to which the thread remains in the sleeping state is known as the sleeping time of the thread. After the sleeping time is over, the thread starts its execution from where it has left.
+```
+public static void sleep(long mls) throws InterruptedException   
+public static void sleep(long mls, int n) throws InterruptedException   
+```
+### Notify:
+The notify() method of thread class is used to wake up a single thread. This method gives the notification for only one thread which is waiting for a particular object.
+
+If we use notify() method and multiple threads are waiting for the notification then only one thread get the notification and the remaining thread have to wait for further notification.
+```
+public final void notify()  
+```
+### NotifyAll:
+The notifyAll() method of thread class is used to wake up all threads. This method gives the notification to all waiting threads of a particular object.
+
+If we use notifyAll() method and multiple threads are waiting for the notification then all the threads got the notification but execution of threads will be performed one by one because thread requires a lock and only one lock is available for one object.
+```
+public final void notifyAll()  
+```
+### Yield:
+The yield() method of thread class causes the currently executing thread object to temporarily pause and allow other threads to execute.
+```
+public static void yield()  
+```
+### Join:
+When the join() method is invoked, the current thread stops its execution and the thread goes into the wait state. The current thread remains in the wait state until the thread on which the join() method is invoked has achieved its dead state. If interruption of the thread occurs, then it throws the InterruptedException.
+```
+public final void join() throws InterruptedException 
+```
+## Synchronization:
+Synchronization in Java is the capability to control the access of multiple threads to any shared resource.
+
+Java Synchronization is better option where we want to allow only one thread to access the shared resource.
+
+The synchronization is mainly used to:
+* To prevent thread interference.
+* To prevent consistency problem.
+
+There are two types of synchronization:
+* Process Synchronization.
+* Thread Synchronization.
+## Locks:
+In Java, Lock is an interface available in the Java.util.concurrent.locks package. Java lock acts as thread synchronization mechanisms that are similar to the synchronized blocks. After some time, a new locking mechanism was introduced. It is very flexible and provides more options in comparison to the Synchronized block.
+
+The lock() method is one of the most important methods of the Lock interface. It is used for acquiring the lock. For thread scheduling purposes, the current thread becomes disabled when the lock is not available. The lock() method is a public method that returns void.
+```
+public void lock()
+```
+## Thread Interaction:
+Thread interaction refers to the communication and coordination between multiple threads in a program. This is necessary to ensure that different threads work together correctly and to avoid race conditions and other synchronization issues that can arise when multiple threads access shared resources simultaneously.
+
+There are various methods for achieving thread interaction, including locks, semaphores, condition variables, and message passing. These synchronization mechanisms allow threads to coordinate their access to shared resources, signal each other, wait for each other, and exchange data.
+
 
 
 
