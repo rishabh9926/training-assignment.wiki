@@ -780,6 +780,109 @@ Stream provides the following features:
 * The stream is functional in nature. Operations performed on a stream do not modify its source. For example, filtering a Stream obtained from a collection produces a new Stream without the filtered elements, rather than removing elements from the source collection.
 * Stream is lazy and evaluates code only when required.
 * The elements of a stream are only visited once during the life of a stream. Like an Iterator, a new stream must be generated to revisit the same elements of the source.
+# Serialization:
+## ObjectOutputStream and ObjectInputStream:
+The objectinputstream class is mainly used to deserialize the primitive data and objects which are written by using ObjectOutputStream. ObjectInputStream can also be used to pass the objects between hosts by using a SocketStream. The objects which implement Serializable or Externalizable interface can only be read using ObjectInputStream.
+```
+public class ObjectInputStream  extends InputStream  implements ObjectInput, ObjectStreamConstants
+```
+An ObjectOutputStream writes primitive data types and graphs of Java objects to an OutputStream. The objects can be read (reconstituted) using an ObjectInputStream. Persistent storage of objects can be accomplished by using a file for the stream. 
+
+* Only objects that support the java.io.Serializable interface can be written to streams. The class of each serializable object is encoded including the class name and signature of the class, the values of the object’s fields and arrays, and the closure of any other objects referenced from the initial objects.
+* The Java ObjectOutputStream is often used together with a Java ObjectInputStream. The ObjectOutputStream is used to write the Java objects, and the ObjectInputStream is used to read the objects again. 
+```
+Syntax :protected void annotateClass(Class cl) throws IOException
+Parameters:cl - the class to annotate custom data for
+Throws:IOException 
+```
+## Object Graphs:
+An Object Graph is the set of objects which will be serialized automatically, if the object which contains reference to them is serialized.
+In other words, we can say that when we serialize any object and if it contains any other object reference then JVM serializes the object and as well as its object references.
+## Using writeObject and readObject:
+1. Java classes which require user defined handling of serialization and deserialization, they need to use readObject and writeObject methods.
+2. In serialization, the writeObject method writes the byte stream in physical location.
+3. The readObject method is used to read byte stream from physical location and type cast to required class.
+4. In default mechanism, static field and transient variable are not serialized or deserialized. If we want to serialize transient variable, we need to use readObject and writeObject methods.
+# Inner Classes:
+## Regular Inner Classes:
+Java inner class or nested class is a class that is declared inside the class or interface.
+
+We use inner classes to logically group classes and interfaces in one place to be more readable and maintainable.
+
+Additionally, it can access all the members of the outer class, including private data members and methods.
+```
+class Java_Outer_class{  
+ //code  
+ class Java_Inner_class{  
+  //code  
+ }  
+}  
+```
+## Method-Local Inner Class:
+A class i.e., created inside a method, is called local inner class in java. Local Inner Classes are the inner classes that are defined inside a block. Generally, this block is a method body. Sometimes this block can be a for loop, or an if clause. Local Inner classes are not a member of any enclosing classes. They belong to the block they are defined within, due to which local inner classes cannot have any access modifiers associated with them. However, they can be marked as final or abstract. These classes have access to the fields of the class enclosing it.
+## Anonymous Inner Class:
+Java anonymous inner class is an inner class without a name and for which only a single object is created. An anonymous inner class can be useful when making an instance of an object with certain "extras" such as overloading methods of a class or interface, without having to actually subclass a class.
+
+In simple words, a class that has no name is known as an anonymous inner class in Java. It should be used if you have to override a method of class or interface. Java Anonymous inner class can be created in two ways:
+
+1. Class (may be abstract or concrete).
+2. Interface.
+## Static Inner Class:
+A static class is a class that is created inside a class, is called a static nested class in Java. It cannot access non-static data members and methods. It can be accessed by outer class name.
+
+* It can access static data members of the outer class, including private.
+* The static nested class cannot access non-static (instance) data members.
+# Threads:
+## Creating Threads and starting:
+Thread class provide constructors and methods to create and perform operations on a thread.Thread class extends Object class and implements Runnable interface.
+
+There are two ways to create a thread:
+
+* By extending Thread class
+
+```
+class Multi extends Thread{  
+public void run(){  
+System.out.println("thread is running...");  
+}  
+public static void main(String args[]){  
+Multi t1=new Multi();  
+t1.start();  
+ }  
+}  
+```
+
+* By implementing Runnable interface.
+```
+class Multi3 implements Runnable{  
+public void run(){  
+System.out.println("thread is running...");  
+}  
+  
+public static void main(String args[]){  
+Multi3 m1=new Multi3();  
+Thread t1 =new Thread(m1);   // Using the constructor Thread(Runnable r)  
+t1.start();  
+ }  
+}  
+```
+
+The start() method of Thread class is used to start a newly created thread. It performs the following tasks:
+Play Video
+
+* A new thread starts(with new callstack).
+* The thread moves from New state to the Runnable state.
+* When the thread gets a chance to execute, its target run() method will run.
+## Thread States:
+A thread is a path of execution in a program that goes through the following states of a thread. The five states are as follows:
+
+1. New
+2. Runnable
+3. Running
+4. Blocked (Non-runnable state)
+5. Dead
+
+![image](https://user-images.githubusercontent.com/125535263/226640716-e2f3c4f8-b726-4083-98ee-f1cee264841e.png)
 
 
 
@@ -789,13 +892,4 @@ Stream provides the following features:
 
 
 
-
-
-
-
-
-
-
-
-
-
+                 
