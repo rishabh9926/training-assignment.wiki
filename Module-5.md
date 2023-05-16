@@ -498,6 +498,20 @@ Operations: shift
   }
 }
 ```
+### 7.#
+If used in LHS, it has the function of entering values ​​manually in the output JSON.
+In RHS, on the other hand, it is applicable only to create lists and has the function of grouping certain content of the input JSON within the list to be created.
+Usage: LHS e RHS
+Operations: shift
+## Functions-
+1. String
+toLower, toUpper, concat, join, split, substring, trim, leftPad e rightPad
+2. Number
+min, max, abs, avg, intSum, doubleSum, longSum, intSubtract, doubleSubtract, longSubtract, divide e divideAndRound
+3. Type
+toInteger, toDouble, toLong, toBoolean, toString, recursivelySquashNulls, squashNulls, size
+4. List
+firstElement, lastElement, elementAt, toList, sort
 
 
 
