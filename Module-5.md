@@ -321,7 +321,8 @@ Jolt provides support for wildcards, which are placeholders that match and opera
 * $: References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
 * #: For LHS- enter values ​​manually in the output JSON. For RHS- to create lists.
 * |: References multiple fields or objects of an input JSON.
-### 1. '&':Uses the content of what is declared in the LHS to compose the structure of the output JSON, without the need to make this content explicit in the transformation.
+### 1. '&':
+Uses the content of what is declared in the LHS to compose the structure of the output JSON, without the need to make this content explicit in the transformation.
 usage-RHS
 #### Input
 ```
@@ -351,7 +352,8 @@ usage-RHS
   }
 }
 ```
-### 2. '*':References all fields and objects in a JSON without having to make their names explicit in the transformation.
+### 2. '*':
+References all fields and objects in a JSON without having to make their names explicit in the transformation.
 Usage: LHS
 Operations: shift, remove, cardinality, modify-default-beta, modify-overwrite-beta
 #### Input
@@ -388,7 +390,8 @@ Operations: shift, remove, cardinality, modify-default-beta, modify-overwrite-be
   }
 }
 ```
-### 3. '@':References the value of a field or object contained in the input JSON.
+### 3. '@':
+References the value of a field or object contained in the input JSON.
 Usage: LHS or RHS
 Operations: shift (LHS e RHS), modify-overwrite-beta (RHS), modify-overwrite-beta (RHS)
 #### input
@@ -417,7 +420,8 @@ Operations: shift (LHS e RHS), modify-overwrite-beta (RHS), modify-overwrite-bet
   }
 }
 ```
-### 4. '$':References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
+### 4. '$':
+References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
 Usage: LHS or RHS
 Operations: shift
 #### Input
