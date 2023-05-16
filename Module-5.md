@@ -98,3 +98,362 @@ Through the "." (dot) notation, we are able to define levels in the new JSON tha
   }
 }
 ```
+### Default: The default operation sets a default value for a specified field if it does not exist in the input JSON. It is useful when you want to ensure that a field is present in the output JSON, even if it is missing in the input.
+#### Input
+```
+{
+  "customer": {
+    "name": "Costumer Default",
+    "ssn": "123.456.789.10"
+  }
+}
+```
+#### spec:
+```
+[
+  {
+    "operation": "default",
+    "spec": {
+      "customer": {
+        "birthDate": "01/01/1970"
+      }
+    }
+  }
+]
+```
+#### Output:
+{
+  "customer": {
+    "name": "Costumer Default",
+    "ssn": "123.456.789.10",
+    "birthDate": "01/01/1970"
+  }
+}
+### Remove: The remove operation removes a specified field from the input JSON. It is used when you want to exclude certain fields from the output JSON.
+#### Input
+```
+{
+  "customer": {
+    "name": "Costumer Default",
+    "ssn": "123.456.789.10",
+    "birthDate": "01/01/1970"
+  }
+}
+```
+#### spec:
+```
+[
+  {
+    "operation": "remove",
+    "spec": {
+      "customer": {
+        "birthDate": ""
+      }
+    }
+  }
+]
+```
+#### Output
+```
+{
+  "customer": {
+    "name": "Costumer Default",
+    "ssn": "123.456.789.10"
+  }
+}
+```
+### Sort: The sort operation sorts an array field in the input JSON based on a specified order. It can sort the array in ascending or descending order based on the field values.
+#### Input:
+```
+{
+  "employee": {
+    "phone": "9 9999-9999",
+    "name": "Employee Sort",
+    "birthDate": "01/01/1980",
+    "role": "JOLT Analyst"
+  }
+}
+```
+#### spec
+```
+[
+  {
+    "operation": "sort"
+  }
+]
+```
+#### Output
+```
+{
+  "employee": {
+    "birthDate": "01/01/1980",
+    "name": "Employee Sort",
+    "phone": "9 9999-9999",
+    "role": "JOLT Analyst"
+  }
+}
+```
+### Cardinality: The cardinality operation calculates the count of unique values for a specified field in the input JSON. It is helpful when you want to analyze the uniqueness or frequency of values in a JSON field.
+#### Input
+```
+{
+  "products": {
+    "name": "Product A",
+    "id": "123-A",
+    "value": 10
+  }
+}
+```
+#### spec
+```
+[
+  {
+    "operation": "cardinality",
+    "spec": {
+      "products": "MANY"
+    }
+  }
+]
+```
+#### Output
+```
+{
+  "products": [
+    {
+      "name": "Product A",
+      "id": "123-A",
+      "value": 10
+    }
+  ]
+}
+```
+### Modify-Overwrite-Beta: The modify-overwrite-beta operation allows you to modify the values of specific fields in the input JSON. It replaces the existing value with the specified new value. This operation is useful when you need to update or overwrite particular fields in the JSON.
+#### Input
+```
+{
+  "student": {
+    "name": "chirag jain",
+    "scores": [
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}
+```
+#### spec
+```
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "student": {
+        "name": "=toUpper(@(1,name))",
+        "maxScore": "=max(@(1,scores))"
+      }
+    }
+    }
+]
+```
+#### Output
+```
+{
+  "student" : {
+    "name" : "chirag jain",
+    "scores" : [ 1, 2, 3, 4 ],
+    "maxScore" : 4
+  }
+}
+```
+### modify-default-beta:modify-default-beta will assign a value to a field if it does not exist.
+#### Input
+```
+{
+  "student": {
+    "name": "Chirag",
+    "scores": [
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}
+```
+#### spec
+```
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "student": {
+        "name": "=toUpper(@(1,name))",
+        "maxScore": "=max(@(1,scores))"
+      }
+    }
+    }
+]
+```
+#### output
+```
+{
+  "student" : {
+    "name" : "CHIRAG",
+    "scores" : [ 1, 2, 3, 4 ],
+    "maxScore" : 4
+  }
+}
+```
+### Wildcards in JOLT:
+Jolt provides support for wildcards, which are placeholders that match and operate on multiple fields or elements in JSON data. Wildcards allow you to perform transformations on multiple fields simultaneously, without explicitly specifying each field individually. Here are the commonly used wildcards in Jolt:
+
+* &: uses the content of what is declared in the LHS to compose the structure of the output JSON.
+* *: References all fields and objects in a JSON without having to make their names explicit in the transformation.
+* @: References the value of a field or object in the input JSON.
+* $: References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
+* #: For LHS- enter values ​​manually in the output JSON. For RHS- to create lists.
+* |: References multiple fields or objects of an input JSON.
+### 1. '&':Uses the content of what is declared in the LHS to compose the structure of the output JSON, without the need to make this content explicit in the transformation.
+usage-RHS
+#### Input
+```
+{
+  "name": "Client Example",
+  "email": "[client-example@email.com](mailto:client-example@email.com)"
+}
+```
+#### spec
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "name": "client.&",
+      "email": "client.&"
+    }
+  }
+]
+```
+#### Output
+```
+{
+  "client": {
+    "name": "Client Example",
+    "email": "[client-example@email.com](mailto:client-example@email.com)"
+  }
+}
+```
+### 2. '*':References all fields and objects in a JSON without having to make their names explicit in the transformation.
+Usage: LHS
+Operations: shift, remove, cardinality, modify-default-beta, modify-overwrite-beta
+#### Input
+```
+{
+  "name": "Customer Example",
+  "email": "[cliente-exemplo@email.com](mailto:cliente-exemplo@email.com)",
+  "document": "1234567890",
+  "birthDate": "10/31/1990",
+  "address": "Customer Example Street"
+}
+```
+#### spec
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "*": "customer.&",
+      "document": "customer.ssn"
+    }
+  }
+]
+```
+#### Output
+```
+{
+  "customer": {
+    "name": "Customer Example",
+    "email": "[client-example@email.com](mailto:client-example@email.com)",
+    "document": "1234567890",
+    "birthDate": "10/31/1990",
+    "address": "Customer Example Street"
+  }
+}
+```
+### 3. '@':References the value of a field or object contained in the input JSON.
+Usage: LHS or RHS
+Operations: shift (LHS e RHS), modify-overwrite-beta (RHS), modify-overwrite-beta (RHS)
+#### input
+```
+{
+  "key": "code",
+  "value": "123-ABC"
+}
+```
+#### spec
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "value": "product.@(1,key)"
+    }
+  }
+]
+```
+#### Output
+```
+{
+  "product": {
+    "code": "123-ABC"
+  }
+}
+```
+### 4. '$':References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
+Usage: LHS or RHS
+Operations: shift
+#### Input
+```
+{
+  "product": {
+    "name": "Product Example",
+    "value": 10,
+    "category": "CATEG-1",
+    "weight": 25
+  }
+}
+```
+#### spec
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "product": {
+        "*": {
+          "$": "product[]"
+        }
+      }
+    }
+  }
+]
+```
+#### Output 
+```
+{
+  "product": [
+    "name",
+    "value",
+    "category",
+    "weight"
+  ]
+}
+```
+###  6.'|'
+It allows referencing multiple fields or objects of an input JSON so that, regardless of the name of the field or object, its value is allocated to the same destination in the output JSON.
+
+Usage: LHS
+Operations: shift
+
+
