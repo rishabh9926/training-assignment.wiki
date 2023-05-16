@@ -123,6 +123,7 @@ The default operation sets a default value for a specified field if it does not 
 ]
 ```
 #### Output:
+```
 {
   "customer": {
     "name": "Costumer Default",
@@ -130,6 +131,7 @@ The default operation sets a default value for a specified field if it does not 
     "birthDate": "01/01/1970"
   }
 }
+```
 ### Remove:
 The remove operation removes a specified field from the input JSON. It is used when you want to exclude certain fields from the output JSON.
 #### Input
