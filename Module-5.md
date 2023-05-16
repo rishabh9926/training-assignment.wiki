@@ -455,5 +455,38 @@ It allows referencing multiple fields or objects of an input JSON so that, regar
 
 Usage: LHS
 Operations: shift
+#### Input
+```
+{
+  "customer": {
+    "fullName": "Customer Example",
+    "email": "[customer-example@email.com](mailto:customer-example@email.com)"
+  }
+}
+```
+#### spec
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "customer": {
+        "fullName|customerName": "customer.nome",
+        "email": "customer.&"
+      }
+    }
+  }
+]
+```
+#### output
+```
+{
+  "customer": {
+    "name": "Customer Example",
+    "email": "[customer-example@email.com](mailto:customer-example@email.com)"
+  }
+}
+```
+
 
 
