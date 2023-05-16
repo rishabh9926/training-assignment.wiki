@@ -98,7 +98,8 @@ Through the "." (dot) notation, we are able to define levels in the new JSON tha
   }
 }
 ```
-### Default: The default operation sets a default value for a specified field if it does not exist in the input JSON. It is useful when you want to ensure that a field is present in the output JSON, even if it is missing in the input.
+### Default:
+The default operation sets a default value for a specified field if it does not exist in the input JSON. It is useful when you want to ensure that a field is present in the output JSON, even if it is missing in the input.
 #### Input
 ```
 {
@@ -129,7 +130,8 @@ Through the "." (dot) notation, we are able to define levels in the new JSON tha
     "birthDate": "01/01/1970"
   }
 }
-### Remove: The remove operation removes a specified field from the input JSON. It is used when you want to exclude certain fields from the output JSON.
+### Remove:
+The remove operation removes a specified field from the input JSON. It is used when you want to exclude certain fields from the output JSON.
 #### Input
 ```
 {
@@ -162,7 +164,8 @@ Through the "." (dot) notation, we are able to define levels in the new JSON tha
   }
 }
 ```
-### Sort: The sort operation sorts an array field in the input JSON based on a specified order. It can sort the array in ascending or descending order based on the field values.
+### Sort:
+The sort operation sorts an array field in the input JSON based on a specified order. It can sort the array in ascending or descending order based on the field values.
 #### Input:
 ```
 {
@@ -193,7 +196,8 @@ Through the "." (dot) notation, we are able to define levels in the new JSON tha
   }
 }
 ```
-### Cardinality: The cardinality operation calculates the count of unique values for a specified field in the input JSON. It is helpful when you want to analyze the uniqueness or frequency of values in a JSON field.
+### Cardinality:
+The cardinality operation calculates the count of unique values for a specified field in the input JSON. It is helpful when you want to analyze the uniqueness or frequency of values in a JSON field.
 #### Input
 ```
 {
@@ -227,12 +231,13 @@ Through the "." (dot) notation, we are able to define levels in the new JSON tha
   ]
 }
 ```
-### Modify-Overwrite-Beta: The modify-overwrite-beta operation allows you to modify the values of specific fields in the input JSON. It replaces the existing value with the specified new value. This operation is useful when you need to update or overwrite particular fields in the JSON.
+### Modify-Overwrite-Beta:
+The modify-overwrite-beta operation allows you to modify the values of specific fields in the input JSON. It replaces the existing value with the specified new value. This operation is useful when you need to update or overwrite particular fields in the JSON.
 #### Input
 ```
 {
   "student": {
-    "name": "chirag jain",
+    "name": "Rishabh Makhar",
     "scores": [
       1,
       2,
@@ -260,7 +265,7 @@ Through the "." (dot) notation, we are able to define levels in the new JSON tha
 ```
 {
   "student" : {
-    "name" : "chirag jain",
+    "name" : "Rishabh Makhar",
     "scores" : [ 1, 2, 3, 4 ],
     "maxScore" : 4
   }
@@ -271,7 +276,7 @@ Through the "." (dot) notation, we are able to define levels in the new JSON tha
 ```
 {
   "student": {
-    "name": "Chirag",
+    "name": "Rishabh",
     "scores": [
       1,
       2,
@@ -299,7 +304,7 @@ Through the "." (dot) notation, we are able to define levels in the new JSON tha
 ```
 {
   "student" : {
-    "name" : "CHIRAG",
+    "name" : "RISHABH",
     "scores" : [ 1, 2, 3, 4 ],
     "maxScore" : 4
   }
